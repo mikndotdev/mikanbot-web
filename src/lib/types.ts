@@ -1,3 +1,8 @@
+export interface UserProfile {
+  name: string | null;
+  avatarUrl: string | null;
+}
+
 export interface UserConfig {
   tripPublic: boolean;
 }
@@ -38,7 +43,12 @@ export interface Trip {
 
 export interface TripDetail extends Trip {
   map: {
-    stations: { name: string; lat: number | null; lng: number | null }[];
+    stations: {
+      name: string;
+      lat: number | null;
+      lng: number | null;
+      stopped?: boolean | null;
+    }[];
     path?: [number, number][] | null;
     credit?: string | null;
   };
